@@ -211,7 +211,7 @@ mod tests {
         assert_eq!(hits.len(), 2);
         assert_eq!(hits[0].path, "ownership.md");
         assert!(hits[0].score > hits[1].score);
-        assert!(index.search("nonexistentword", 10).is_empty());
+        assert_eq!(index.search("nonexistentword", 10), []);
     }
 
     #[test]
