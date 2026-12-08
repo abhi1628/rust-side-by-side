@@ -1,0 +1,25 @@
+[package]
+name = "searchd"
+version = "0.1.0"
+description = "An async HTTP search API on top of minisearch"
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+authors.workspace = true
+repository.workspace = true
+
+[dependencies]
+minisearch = { path = "../03-minisearch" }
+axum = "0.8"
+clap.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "net", "signal", "fs"] }
+
+[dev-dependencies]
+http-body-util = "0.1"
+tower = { version = "0.5", features = ["util"] }
+
+[lints]
+workspace = true

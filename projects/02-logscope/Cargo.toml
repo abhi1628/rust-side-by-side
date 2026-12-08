@@ -1,0 +1,18 @@
+[package]
+name = "logscope"
+version = "0.1.0"
+description = "Streams huge web server access logs and tells you what happened"
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+authors.workspace = true
+repository.workspace = true
+
+[dependencies]
+clap.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+
+[lints]
+workspace = true

@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>searchd</title>
+<style>
+  body { font: 16px/1.5 system-ui, sans-serif; max-width: 46rem; margin: 3rem auto; padding: 0 1rem; color: #222; }
+  input { width: 100%; font-size: 1.1rem; padding: .6rem .8rem; border: 1px solid #bbb; border-radius: 6px; box-sizing: border-box; }
+  .meta { color: #777; font-size: .85rem; margin: .6rem 0 1.2rem; }
+  .hit { margin-bottom: 1rem; }
+  .path { font-family: ui-monospace, monospace; color: #0b5cad; }
+  .score { color: #999; font-size: .8rem; margin-left: .4rem; }
+  .snip { color: #444; font-family: ui-monospace, monospace; font-size: .85rem; white-space: pre-wrap; }
+</style>
+</head>
+<body>
+<h1>searchd</h1>
+<input id="q" placeholder="Search the index… (try: thread pool)" autofocus>
+<div class="meta" id="meta"></div>
+<div id="results"></div>
+<script>
+const q = document.getElementById("q");
+const meta = document.getElementById("meta");
+const results = document.getElementById("results");
+let timer;
+
+q.addEventListener("input", () => {
+  clearTimeout(timer);
+  timer = setTimeout(run, 150);
+});
+
+async function run() {
+  const query = q.value.trim();
+  if (!query) { results.replaceChildren(); meta.textContent = ""; return; }
+  const res = await fetch(`/search?q=${encodeURIComponent(query)}&limit=20`);
+  const body = await res.json();
+  if (!res.ok) { meta.textContent = body.error; results.replaceChildren(); return; }
+  meta.textContent = `${body.hits.length} results in ${body.took_ms.toFixed(2)} ms`;
+  results.replaceChildren(...body.hits.map(hit => {
+    const div = document.createElement("div");
+    div.className = "hit";
+    const path = Object.assign(document.createElement("span"), { className: "path", textContent: hit.path });
+    const score = Object.assign(document.createElement("span"), { className: "score", textContent: hit.score.toFixed(3) });
+    const snip = Object.assign(document.createElement("div"), { className: "snip", textContent: hit.snippet ?? "" });
+    div.append(path, score, snip);
+    return div;
+  }));
+}
+</script>
+</body>
+</html>

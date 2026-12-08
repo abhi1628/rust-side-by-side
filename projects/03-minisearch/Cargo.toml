@@ -1,0 +1,18 @@
+[package]
+name = "minisearch"
+version = "0.1.0"
+description = "A small full-text search engine: parallel indexing and BM25 ranking"
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+authors.workspace = true
+repository.workspace = true
+
+[dependencies]
+clap.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+
+[lints]
+workspace = true

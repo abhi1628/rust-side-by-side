@@ -1,0 +1,27 @@
+[package]
+name = "logscope-py"
+version = "0.1.0"
+description = "Python bindings for logscope, built with PyO3"
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+authors.workspace = true
+repository.workspace = true
+
+[lib]
+name = "logscope_rs"          # the name you `import` in Python
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+logscope = { path = "../02-logscope" }
+pyo3 = "0.30"
+
+# Not using the workspace lints here: PyO3's macros generate `unsafe` code
+# for us, which the workspace-wide `forbid(unsafe_code)` would reject.
+[lints.clippy]
+pedantic = { level = "warn", priority = -1 }
+missing_errors_doc = "allow"
+missing_panics_doc = "allow"
+doc_markdown = "allow"
+cast_precision_loss = "allow"

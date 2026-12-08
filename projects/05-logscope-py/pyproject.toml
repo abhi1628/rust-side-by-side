@@ -1,0 +1,21 @@
+[build-system]
+requires = ["maturin>=1.7,<2"]
+build-backend = "maturin"
+
+[project]
+name = "logscope-rs"
+version = "0.1.0"
+description = "Fast access-log analysis for Python, written in Rust"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Abhishek Singh" }]
+classifiers = [
+    "Programming Language :: Rust",
+    "Programming Language :: Python :: Implementation :: CPython",
+]
+
+[project.urls]
+Repository = "https://github.com/abhi1628/rust-side-by-side"
+
+[tool.maturin]
+features = ["pyo3/extension-module"]
