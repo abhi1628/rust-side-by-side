@@ -179,7 +179,7 @@ mod tests {
     #[test]
     fn missing_file_means_empty_list() {
         let store = Store::open(temp_path("missing")).unwrap();
-        assert!(store.tasks().is_empty());
+        assert_eq!(store.tasks(), []);
     }
 
     #[test]
